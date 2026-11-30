@@ -234,6 +234,6 @@ Base URL: `http://localhost:3000`
 
 ## Pengujian dengan Postman
 
-Koleksi pengujian tersedia pada file [`UTS Penograman API.postman_collection.json`](UTS%20Penograman%20API.postman_collection.json) dengan dua folder pengujian otomatis:
+Koleksi pengujian tersedia pada file [`UTS Penograman API.postman_collection.json`](UTS%20Penograman%20API.json) dengan dua folder pengujian otomatis:
 - **`1-Alur Utama`** (`S01`–`S15`): Menguji siklus CRUD kategori & produk, `PUT`, `PATCH`, *soft delete*, *restore*, proteksi *foreign key*, hingga *hard delete* kategori.
 - **`2-Skenario Error`** (`N01`–`N14`): Menguji validasi input, pelanggaran `UNIQUE` & `FOREIGN KEY`, format `:id` tidak valid, data tidak ditemukan, dan JSON rusak.
