@@ -1,0 +1,2691 @@
+{
+  "info": {
+    "_postman_id": "a35411b6-7c09-4b17-88b6-7b5f00631e45",
+    "name": "UTS Penograman API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60457133",
+    "_collection_link": "https://go.postman.co/collection/60457133-a35411b6-7c09-4b17-88b6-7b5f00631e45?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1-Alur Utama",
+      "item": [
+        {
+          "name": "S01",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S01: Status 201 dan kategoriId tersimpan\", function () {\r\n  pm.response.to.have.status(201);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"success\");\r\n  pm.expect(res.data).to.have.property(\"id\");\r\n  pm.environment.set(\"kategoriId\", res.data.id);\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nama_kategori\": \"Kategori UTS {{$timestamp}}\",\r\n  \"deskripsi\": \"Kategori uji alur utama\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/kategori",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "kategori"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "S01",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nama_kategori\": \"Kategori UTS {{$timestamp}}\",\r\n  \"deskripsi\": \"Kategori uji alur utama\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/kategori",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "kategori"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "199"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"c7-8Fc4Pq0wjCmhkstwkjaKgevXp14\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 05:05:37 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Kategori berhasil ditambahkan\",\n  \"data\": {\n    \"id\": 10,\n    \"nama_kategori\": \"Kategori UTS 1795928737\",\n    \"deskripsi\": \"Kategori uji alur utama\",\n    \"created_at\": \"2026-11-29T05:05:37.219Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "S02",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S02: Status 201, deleted_at null, dan produkId tersimpan\", function () {\r\n  pm.response.to.have.status(201);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"success\");\r\n  pm.expect(res.data).to.have.property(\"id\");\r\n  pm.expect(res.data.deleted_at).to.be.null;\r\n  pm.environment.set(\"produkId\", res.data.id);\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"kategori_id\": {{kategoriId}},\r\n  \"kode_produk\": \"PRD-{{$timestamp}}\",\r\n  \"nama_produk\": \"Produk Uji UTS\",\r\n  \"harga\": 50000,\r\n  \"stok\": 10\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "S02",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"kategori_id\": {{kategoriId}},\r\n  \"kode_produk\": \"PRD-{{$timestamp}}\",\r\n  \"nama_produk\": \"Produk Uji UTS\",\r\n  \"harga\": 50000,\r\n  \"stok\": 10\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "238"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"ee-P5bjBLTxYYNDDUbqVXqvmnZ8MQs\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 05:08:13 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Produk berhasil ditambahkan\",\n  \"data\": {\n    \"id\": 16,\n    \"kategori_id\": 10,\n    \"kode_produk\": \"PRD-1795928894\",\n    \"nama_produk\": \"Produk Uji UTS\",\n    \"harga\": 50000,\n    \"stok\": 10,\n    \"created_at\": \"2026-11-29T05:08:13.792Z\",\n    \"deleted_at\": null\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "S03",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S03: Status 200 dan id sesuai produkId\", function () {\r\n  pm.response.to.have.status(200);\r\n  const res = pm.response.json();\r\n  const expectedId = Number(pm.environment.get(\"produkId\"));\r\n  pm.expect(res.status).to.eql(\"success\");\r\n  pm.expect(res.data.id).to.eql(expectedId);\r\n  pm.expect(res.data.deleted_at).to.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk",
+                "{{produkId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "S03",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk",
+                    "{{produkId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "241"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"f1-07QNSFQ6Hcu1/UCwCg3pmVuPieM\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 05:55:20 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Detail produk berhasil diambil\",\n  \"data\": {\n    \"id\": 16,\n    \"kategori_id\": 10,\n    \"kode_produk\": \"PRD-1795928894\",\n    \"nama_produk\": \"Produk Uji UTS\",\n    \"harga\": 50000,\n    \"stok\": 10,\n    \"created_at\": \"2026-11-29T05:08:13.792Z\",\n    \"deleted_at\": null\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "S05",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S05: Status 200 dan seluruh field berubah\", function () {\r\n  pm.response.to.have.status(200);\r\n  const res = pm.response.json();\r\n  pm.expect(res.data.nama_produk).to.eql(\"Produk Diperbarui PUT\");\r\n  pm.expect(res.data.harga).to.eql(75000);\r\n  pm.expect(res.data.stok).to.eql(20);\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"kategori_id\": {{kategoriId}},\r\n  \"kode_produk\": \"PRD-PUT-{{$timestamp}}\",\r\n  \"nama_produk\": \"Produk Diperbarui PUT\",\r\n  \"harga\": 75000,\r\n  \"stok\": 20\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk",
+                "{{produkId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "S05",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"kategori_id\": {{kategoriId}},\r\n  \"kode_produk\": \"PRD-PUT-{{$timestamp}}\",\r\n  \"nama_produk\": \"Produk Diperbarui PUT\",\r\n  \"harga\": 75000,\r\n  \"stok\": 20\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk",
+                    "{{produkId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "259"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"103-STq89Y9SEzpwAvGYSfnXnTEdfyM\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 05:57:52 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Produk berhasil diperbarui seluruhnya\",\n  \"data\": {\n    \"id\": 16,\n    \"kategori_id\": 10,\n    \"kode_produk\": \"PRD-PUT-1795931873\",\n    \"nama_produk\": \"Produk Diperbarui PUT\",\n    \"harga\": 75000,\n    \"stok\": 20,\n    \"created_at\": \"2026-11-29T05:08:13.792Z\",\n    \"deleted_at\": null\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "S06",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S06: Status 200 dan hanya stok berubah jadi 40\", function () {\r\n  pm.response.to.have.status(200);\r\n  const res = pm.response.json();\r\n  pm.expect(res.data.stok).to.eql(40);\r\n  pm.expect(res.data.nama_produk).to.eql(\"Produk Diperbarui PUT\");\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"stok\": 40\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk",
+                "{{produkId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "S06",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"stok\": 40\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk",
+                    "{{produkId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "248"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"f8-QXNS7/cJd6HOgHZ/3kNNDLrTS3w\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 05:59:42 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Produk berhasil diperbarui\",\n  \"data\": {\n    \"id\": 16,\n    \"kategori_id\": 10,\n    \"kode_produk\": \"PRD-PUT-1795931873\",\n    \"nama_produk\": \"Produk Diperbarui PUT\",\n    \"harga\": 75000,\n    \"stok\": 40,\n    \"created_at\": \"2026-11-29T05:08:13.792Z\",\n    \"deleted_at\": null\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "S07",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S07: Status 204 soft delete berhasil\", function () {\r\n  pm.response.to.have.status(204);\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk",
+                "{{produkId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "S07",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk",
+                    "{{produkId}}"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 06:02:23 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "S08",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S08: Status 200 dan produk terhapus tidak ada di daftar aktif\", function () {\r\n  pm.response.to.have.status(200);\r\n  const res = pm.response.json();\r\n  const deletedId = Number(pm.environment.get(\"produkId\"));\r\n  const stillExists = res.data.some((item) => item.id === deletedId);\r\n  pm.expect(stillExists).to.be.false;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "S08",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "912"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"390-RyT3zAFxTcXA+GnEERq7eXiZMXo\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 06:03:10 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Daftar produk aktif berhasil diambil\",\n  \"count\": 5,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"kategori_id\": 1,\n      \"kode_produk\": \"PRD-001\",\n      \"nama_produk\": \"Mouse Wireless\",\n      \"harga\": 120000,\n      \"stok\": 15,\n      \"created_at\": \"2026-11-29T04:42:09.862Z\",\n      \"deleted_at\": null\n    },\n    {\n      \"id\": 2,\n      \"kategori_id\": 1,\n      \"kode_produk\": \"PRD-002\",\n      \"nama_produk\": \"Keyboard Mechanical\",\n      \"harga\": 350000,\n      \"stok\": 8,\n      \"created_at\": \"2026-11-29T04:42:09.862Z\",\n      \"deleted_at\": null\n    },\n    {\n      \"id\": 3,\n      \"kategori_id\": 2,\n      \"kode_produk\": \"PRD-003\",\n      \"nama_produk\": \"Botol Minum Stainless\",\n      \"harga\": 65000,\n      \"stok\": 25,\n      \"created_at\": \"2026-11-29T04:42:09.862Z\",\n      \"deleted_at\": null\n    },\n    {\n      \"id\": 4,\n      \"kategori_id\": 2,\n      \"kode_produk\": \"PRD-004\",\n      \"nama_produk\": \"Lampu Meja LED\",\n      \"harga\": 95000,\n      \"stok\": 10,\n      \"created_at\": \"2026-11-29T04:42:09.862Z\",\n      \"deleted_at\": null\n    },\n    {\n      \"id\": 5,\n      \"kategori_id\": 3,\n      \"kode_produk\": \"PRD-005\",\n      \"nama_produk\": \"Buku Catatan A5\",\n      \"harga\": 25000,\n      \"stok\": 40,\n      \"created_at\": \"2026-11-29T04:42:09.862Z\",\n      \"deleted_at\": null\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "S04",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S04: Status 200, count >= 1, dan memuat produk S02\", function () {\r\n  pm.response.to.have.status(200);\r\n  const res = pm.response.json();\r\n  const expectedProdukId = Number(pm.environment.get(\"produkId\"));\r\n  pm.expect(res.status).to.eql(\"success\");\r\n  pm.expect(res.count).to.be.at.least(1);\r\n  const found = res.data.some((item) => item.id === expectedProdukId);\r\n  pm.expect(found).to.be.true;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/kategori/{{kategoriId}}/produk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "kategori",
+                "{{kategoriId}}",
+                "produk"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "S04",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/kategori/{{kategoriId}}/produk",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "kategori",
+                    "{{kategoriId}}",
+                    "produk"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "280"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"118-7b7xsYTHB4IWWSW10Ui+T18AOvQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 05:56:34 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Daftar produk aktif berdasarkan kategori berhasil diambil\",\n  \"count\": 1,\n  \"data\": [\n    {\n      \"id\": 16,\n      \"kategori_id\": 10,\n      \"kode_produk\": \"PRD-1795928894\",\n      \"nama_produk\": \"Produk Uji UTS\",\n      \"harga\": 50000,\n      \"stok\": 10,\n      \"created_at\": \"2026-11-29T05:08:13.792Z\",\n      \"deleted_at\": null\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "S09",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S09: Status 404 karena produk sudah di-soft-delete\", function () {\r\n  pm.response.to.have.status(404);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk",
+                "{{produkId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "S09",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk",
+                    "{{produkId}}"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "66"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"42-KNQdgDPJxjJaZskJRjOli2wocBE\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 06:05:25 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Produk dengan id 16 tidak ditemukan\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S10",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S10: Status 200 dan deleted_at kembali null\", function () {\r\n  pm.response.to.have.status(200);\r\n  const res = pm.response.json();\r\n  pm.expect(res.data.id).to.eql(Number(pm.environment.get(\"produkId\")));\r\n  pm.expect(res.data.deleted_at).to.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produk/{{produkId}}/restore",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk",
+                "{{produkId}}",
+                "restore"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "S10",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk/{{produkId}}/restore",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk",
+                    "{{produkId}}",
+                    "restore"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "248"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"f8-K7oZytgjvOktEtxpMGTCimjh44k\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 06:06:39 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Produk berhasil dipulihkan\",\n  \"data\": {\n    \"id\": 16,\n    \"kategori_id\": 10,\n    \"kode_produk\": \"PRD-PUT-1795931873\",\n    \"nama_produk\": \"Produk Diperbarui PUT\",\n    \"harga\": 75000,\n    \"stok\": 40,\n    \"created_at\": \"2026-11-29T05:08:13.792Z\",\n    \"deleted_at\": null\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "S11",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S11: Status 200 dan produk kembali tampil\", function () {\r\n  pm.response.to.have.status(200);\r\n  const res = pm.response.json();\r\n  pm.expect(res.data.id).to.eql(Number(pm.environment.get(\"produkId\")));\r\n  pm.expect(res.data.deleted_at).to.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk",
+                "{{produkId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "S11",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk",
+                    "{{produkId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "252"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"fc-NcT+rcMoDa6pBTZnjbgpR16R6FI\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 06:10:06 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Detail produk berhasil diambil\",\n  \"data\": {\n    \"id\": 16,\n    \"kategori_id\": 10,\n    \"kode_produk\": \"PRD-PUT-1795931873\",\n    \"nama_produk\": \"Produk Diperbarui PUT\",\n    \"harga\": 75000,\n    \"stok\": 40,\n    \"created_at\": \"2026-11-29T05:08:13.792Z\",\n    \"deleted_at\": null\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "S12",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S12: Status 409 karena kategori masih memiliki produk\", function () {\r\n  pm.response.to.have.status(409);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n  pm.expect(res.message).to.be.a(\"string\").and.not.empty;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/kategori/{{kategoriId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "kategori",
+                "{{kategoriId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "S12",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/kategori/{{kategoriId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "kategori",
+                    "{{kategoriId}}"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "93"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"5d-xA/Emc9eWhiPDm2oIfcHB4kc3vM\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 06:11:19 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Kategori tidak bisa dihapus karena masih digunakan oleh produk\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "S13",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S13: Status 201 dan kategoriSementaraId tersimpan\", function () {\r\n  pm.response.to.have.status(201);\r\n  const res = pm.response.json();\r\n  pm.expect(res.data).to.have.property(\"id\");\r\n  pm.environment.set(\"kategoriSementaraId\", res.data.id);\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nama_kategori\": \"Kategori Sementara {{$timestamp}}\",\r\n  \"deskripsi\": \"Akan dihapus permanen\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/kategori",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "kategori"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "S13",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nama_kategori\": \"Kategori Sementara {{$timestamp}}\",\r\n  \"deskripsi\": \"Akan dihapus permanen\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/kategori",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "kategori"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "203"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"cb-lipxuWy00wcmqnIoGP7aEgk2/oU\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 06:13:56 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Kategori berhasil ditambahkan\",\n  \"data\": {\n    \"id\": 11,\n    \"nama_kategori\": \"Kategori Sementara 1795932837\",\n    \"deskripsi\": \"Akan dihapus permanen\",\n    \"created_at\": \"2026-11-29T06:13:56.822Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "S14",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S14: Status 204 hard delete kategori sementara berhasil\", function () {\r\n  pm.response.to.have.status(204);\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/kategori/{{kategoriSementaraId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "kategori",
+                "{{kategoriSementaraId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "S15",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"S15: Status 404 karena kategori sudah dihapus permanen\", function () {\r\n  pm.response.to.have.status(404);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/kategori/{{kategoriSementaraId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "kategori",
+                "{{kategoriSementaraId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "S15",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/kategori/{{kategoriSementaraId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "kategori",
+                    "{{kategoriSementaraId}}"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "68"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"44-yrAt7z0N2oVgCm0YCUecXA5HDEc\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 06:17:12 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Kategori dengan id 11 tidak ditemukan\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2-Skenario Error",
+      "item": [
+        {
+          "name": "N01",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"N01: Status 400 saat nama_kategori kosong\", function () {\r\n  pm.response.to.have.status(400);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n  pm.expect(res.message).to.be.a(\"string\").and.not.empty;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nama_kategori\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/kategori",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "kategori"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "N01",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nama_kategori\": \"\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/kategori",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "kategori"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "116"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"74-CmQn9oyppQgZY8blYmcSUY74YPg\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 08:02:06 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Validasi kategori gagal\",\n  \"errors\": [\n    \"nama_kategori wajib diisi dan tidak boleh kosong\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "N02",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"N02: Status 409 saat nama_kategori sudah ada\", function () {\r\n  pm.response.to.have.status(409);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n  pm.expect(res.message).to.be.a(\"string\").and.not.empty;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nama_kategori\": \"Kategori UTS 1795933205\",\r\n  \"deskripsi\": \"Duplikat kategori\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/kategori",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "kategori"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "N02",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nama_kategori\": \"Kategori UTS 1795933205\",\r\n  \"deskripsi\": \"Duplikat kategori\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/kategori",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "kategori"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "60"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3c-86wHR/bQjLZAKSTxr7q1uEHPjVs\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 08:08:31 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"nama_kategori sudah terdaftar\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "N03",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"N03: Status 400 dan errors berisi minimal 2 pesan\", function () {\r\n  pm.response.to.have.status(400);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n  pm.expect(res.message).to.be.a(\"string\").and.not.empty;\r\n  pm.expect(res.errors).to.be.an(\"array\");\r\n  pm.expect(res.errors.length).to.be.at.least(2);\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"kategori_id\": {{kategoriId}},\r\n  \"kode_produk\": \"PRD-ERR-{{$timestamp}}\",\r\n  \"nama_produk\": \"Produk Error Ganda\",\r\n  \"harga\": -5,\r\n  \"stok\": \"banyak\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "N03",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"kategori_id\": {{kategoriId}},\r\n  \"kode_produk\": \"PRD-ERR-{{$timestamp}}\",\r\n  \"nama_produk\": \"Produk Error Ganda\",\r\n  \"harga\": -5,\r\n  \"stok\": \"banyak\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "143"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"8f-xicsPneXbPR7Cl/9tXoQ36d0/Dc\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 08:10:55 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Validasi produk gagal\",\n  \"errors\": [\n    \"harga harus berupa bilangan bulat > 0\",\n    \"stok harus berupa bilangan bulat >= 0\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "N04",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"N04: Status 422 saat kategori_id 99999 tidak ada\", function () {\r\n  pm.response.to.have.status(422);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n  pm.expect(res.message).to.be.a(\"string\").and.not.empty;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"kategori_id\": 99999,\r\n  \"kode_produk\": \"PRD-FK-{{$timestamp}}\",\r\n  \"nama_produk\": \"Produk Kategori 99999\",\r\n  \"harga\": 20000,\r\n  \"stok\": 5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "N04",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"kategori_id\": 99999,\r\n  \"kode_produk\": \"PRD-FK-{{$timestamp}}\",\r\n  \"nama_produk\": \"Produk Kategori 99999\",\r\n  \"harga\": 20000,\r\n  \"stok\": 5\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk"
+                  ]
+                }
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "78"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4e-W7Ljpyulgycwl+O7XMj7SyW6ZlI\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 08:12:52 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"kategori_id tidak ditemukan pada tabel kategori\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "N05",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"N05: Status 409 saat kode_produk sudah dipakai\", function () {\r\n  pm.response.to.have.status(409);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n  pm.expect(res.message).to.be.a(\"string\").and.not.empty;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"kategori_id\": {{kategoriId}},\r\n  \"kode_produk\": \"PRD-PUT-1795933206\",\r\n  \"nama_produk\": \"Produk Kode Kembar\",\r\n  \"harga\": 35000,\r\n  \"stok\": 3\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "N05",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"kategori_id\": {{kategoriId}},\r\n  \"kode_produk\": \"PRD-PUT-1795933206\",\r\n  \"nama_produk\": \"Produk Kode Kembar\",\r\n  \"harga\": 35000,\r\n  \"stok\": 3\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "58"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3a-vsciFMIiD+omOguP2yrbqFcNlQQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 08:15:50 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"kode_produk sudah digunakan\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "N06",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"N06: Status 400 saat PUT tidak lengkap\", function () {\r\n  pm.response.to.have.status(400);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n  pm.expect(res.message).to.be.a(\"string\").and.not.empty;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nama_produk\": \"Baru\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk",
+                "{{produkId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "N06",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nama_produk\": \"Baru\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk",
+                    "{{produkId}}"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "239"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"ef-q7DypKOpHmEYnYgzqGH+/CywPIQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 08:17:38 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Validasi produk gagal\",\n  \"errors\": [\n    \"kategori_id harus berupa bilangan bulat >= 1\",\n    \"kode_produk wajib diisi dan tidak boleh kosong\",\n    \"harga harus berupa bilangan bulat > 0\",\n    \"stok harus berupa bilangan bulat >= 0\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "N07",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"N07: Status 400 saat PATCH body kosong\", function () {\r\n  pm.response.to.have.status(400);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n  pm.expect(res.message).to.be.a(\"string\").and.not.empty;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk",
+                "{{produkId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "N07",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk",
+                    "{{produkId}}"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "130"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"82-HNQxFZMn62Q/LyqUaGTy+YzKmEg\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 08:19:20 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Body PATCH tidak boleh kosong\",\n  \"errors\": [\n    \"Minimal satu field produk harus dikirim untuk diperbarui\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "N08",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"N08: Status 409 saat PATCH kode_produk bentrok\", function () {\r\n  pm.response.to.have.status(409);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n  pm.expect(res.message).to.be.a(\"string\").and.not.empty;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": " {\r\n  \"kode_produk\": \"PRD-001\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk",
+                "{{produkId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "N08",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"kode_produk\": \"PRD-002\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk",
+                    "{{produkId}}"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "58"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3a-vsciFMIiD+omOguP2yrbqFcNlQQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 08:21:06 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"kode_produk sudah digunakan\"\n}"
+            },
+            {
+              "name": "N08",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": " {\r\n  \"kode_produk\": \"PRD-001\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk",
+                    "{{produkId}}"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "58"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3a-vsciFMIiD+omOguP2yrbqFcNlQQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 08:34:15 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"kode_produk sudah digunakan\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "N09",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"N09: Status 400 saat format ID produk salah\", function () {\r\n  pm.response.to.have.status(400);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n  pm.expect(res.message).to.be.a(\"string\").and.not.empty;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produk/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk",
+                "abc"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "N09",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk/abc",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk",
+                    "abc"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "69"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"45-8yPPT1lQQmU54XTn7FPhMWk+tiw\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 08:24:15 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"ID harus berupa bilangan bulat positif\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "N10",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"N10: Status 404 saat GET produk ID 99999 tidak ada\", function () {\r\n  pm.response.to.have.status(404);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n  pm.expect(res.message).to.be.a(\"string\").and.not.empty;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produk/99999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk",
+                "99999"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "N10",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk/99999",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk",
+                    "99999"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "69"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"45-SAOzS478iUJAP42uT4zNPseAUtM\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 08:25:21 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Produk dengan id 99999 tidak ditemukan\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "N11",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"N11: Status 404 saat DELETE produk ID 99999 tidak ada\", function () {\r\n  pm.response.to.have.status(404);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n  pm.expect(res.message).to.be.a(\"string\").and.not.empty;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produk/99999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk",
+                "99999"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "N11",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk/99999",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk",
+                    "99999"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "95"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"5f-LD20DERVoEbt7Skz0lziwXS/DNA\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 08:26:13 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Produk aktif dengan id 99999 tidak ditemukan atau sudah terhapus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "N12",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"N12: Status 404 saat DELETE produk yang sudah terhapus\", function () {\r\n  pm.response.to.have.status(404);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n  pm.expect(res.message).to.be.a(\"string\").and.not.empty;\r\n});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest({\r\n  url: `${pm.environment.get(\"baseUrl\")}/api/produk/${pm.environment.get(\"produkId\")}`,\r\n  method: \"DELETE\"\r\n}, function () {});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk",
+                "{{produkId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "N12",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk/{{produkId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk",
+                    "{{produkId}}"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "92"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"5c-bfXp8XRdFXYsOgONM83KQ09Vq7s\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 08:27:51 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Produk aktif dengan id 19 tidak ditemukan atau sudah terhapus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "N13",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"N13: Status 404 saat restore produk yang tidak sedang terhapus\", function () {\r\n  pm.response.to.have.status(404);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n  pm.expect(res.message).to.be.a(\"string\").and.not.empty;\r\n});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest({\r\n  url: `${pm.environment.get(\"baseUrl\")}/api/produk/${pm.environment.get(\"produkId\")}/restore`,\r\n  method: \"PATCH\"\r\n}, function () {});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produk/{{produkId}}/restore",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk",
+                "{{produkId}}",
+                "restore"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "N13",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk/{{produkId}}/restore",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk",
+                    "{{produkId}}",
+                    "restore"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "93"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"5d-/f4InlzbxfjXhN5+t0/n+6IdLWM\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 08:29:04 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Produk dengan id 19 tidak ditemukan atau tidak sedang terhapus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "N14",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"N14: Status 400 saat JSON memiliki koma berlebih\", function () {\r\n  pm.response.to.have.status(400);\r\n  const res = pm.response.json();\r\n  pm.expect(res.status).to.eql(\"error\");\r\n  pm.expect(res.message).to.be.a(\"string\").and.not.empty;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"kategori_id\": {{kategoriId}},\r\n  \"kode_produk\": \"PRD-COMMA-1\",\r\n  \"nama_produk\": \"Koma Berlebih\",\r\n  \"harga\": 10000,\r\n  \"stok\": 2,\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/produk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produk"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "N14",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"kategori_id\": {{kategoriId}},\r\n  \"kode_produk\": \"PRD-COMMA-1\",\r\n  \"nama_produk\": \"Koma Berlebih\",\r\n  \"harga\": 10000,\r\n  \"stok\": 2,\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/produk",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "produk"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-FcJyo3Aw+fuq0/ojwSPU2NzrvL0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 29 Nov 2026 08:30:24 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Format JSON pada body permintaan tidak valid\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
